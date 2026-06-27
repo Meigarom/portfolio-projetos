@@ -1,0 +1,551 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR" style=""><head></head><body class="font-body-md selection:bg-primary/30">
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Portfolio | Transformando Dados em Decisões</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#dce3ed",
+                    "surface": "#0d141b",
+                    "on-secondary-fixed": "#111c2a",
+                    "tertiary-fixed-dim": "#ffb955",
+                    "on-primary-fixed-variant": "#004c6e",
+                    "on-tertiary": "#452b00",
+                    "error": "#ffb4ab",
+                    "on-secondary-fixed-variant": "#3c4856",
+                    "tertiary-container": "#dd9728",
+                    "inverse-primary": "#006590",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "on-tertiary-container": "#543400",
+                    "surface-container-highest": "#2f353d",
+                    "primary-fixed-dim": "#88ceff",
+                    "surface-variant": "#2f353d",
+                    "background": "#0d141b",
+                    "secondary-fixed": "#d7e3f6",
+                    "surface-container-low": "#151c24",
+                    "on-error-container": "#ffdad6",
+                    "outline-variant": "#3f484f",
+                    "secondary": "#bbc7d9",
+                    "surface-dim": "#0d141b",
+                    "on-error": "#690005",
+                    "on-primary-container": "#003f5c",
+                    "on-surface": "#dce3ed",
+                    "secondary-container": "#3e4a59",
+                    "surface-tint": "#88ceff",
+                    "on-primary": "#00344d",
+                    "primary-fixed": "#c8e6ff",
+                    "on-surface-variant": "#bec8d1",
+                    "on-background": "#dce3ed",
+                    "error-container": "#93000a",
+                    "on-secondary-container": "#adb9cb",
+                    "tertiary-fixed": "#ffddb5",
+                    "outline": "#89929a",
+                    "on-tertiary-fixed": "#2a1800",
+                    "on-secondary": "#26313f",
+                    "surface-container-high": "#242b32",
+                    "on-primary-fixed": "#001e2f",
+                    "surface-container": "#192028",
+                    "primary-container": "#47aeea",
+                    "secondary-fixed-dim": "#bbc7d9",
+                    "tertiary": "#ffb955",
+                    "primary": "#88ceff",
+                    "inverse-on-surface": "#2a3139",
+                    "surface-bright": "#333a42",
+                    "surface-container-lowest": "#080f16"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-padding": "120px",
+                    "container-max-width": "1200px",
+                    "gutter": "24px",
+                    "margin-mobile": "24px",
+                    "margin-desktop": "80px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-xl-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-xl-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0d141b;
+            color: #dce3ed;
+            overflow-x: hidden;
+        }
+        .glow-blue {
+            box-shadow: 0 0 30px -5px rgba(136, 206, 255, 0.3);
+        }
+        .bloom-effect:hover {
+            box-shadow: 0 0 20px rgba(136, 206, 255, 0.4);
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<!-- Navigation -->
+<nav class="sticky top-0 w-full z-50 bg-surface/80 glass-nav border-b border-white/10 h-20">
+<div class="flex justify-between items-center max-w-[1200px] mx-auto px-6 md:px-margin-desktop h-full">
+<div class="font-headline-lg text-headline-lg font-extrabold text-on-surface">Portfolio</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md transition-colors" href="#home">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#projects">Projects</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#skills">Skills</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#about">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#contact">Contact</a>
+</div>
+<button class="px-6 py-2 bg-primary text-on-primary rounded-full font-bold hover:scale-105 transition-transform active:scale-95 bloom-effect">
+                Resume
+            </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative pt-24 pb-section-padding px-6 transition-all duration-1000 opacity-100 translate-y-0" id="home">
+<!-- Animated Background Decor -->
+<div class="max-w-[1200px] mx-auto flex flex-col items-center text-center relative z-10">
+<div class="mb-8 relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-primary-container rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+<img class="w-32 h-32 md:w-40 md:h-40 rounded-full border-2 border-primary/30 object-cover relative" data-alt="A professional, high-end corporate portrait of a data analyst, appearing as a clean circular headshot. The subject has a confident expression, set against a dark, tech-inspired background with subtle blue data visualization overlays. The lighting is crisp and dramatic, highlighting facial features with a cool, professional blue-and-white color palette consistent with a modern SaaS portfolio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtxPvtUtFJjO5vhweNEMTPg02BXpXJ1dEtUTOmadOqv8gJhuCF8eu0B8fRfHwlQlwX0f8Qhjcw4YGqfJrxHAIF37yVhd7GqCEuq-f80VciI2oXkjFx3qCCs-3O1VQHFflaf-L6M3DiPnuwoeVSAs7KkvBW4_yEP8eiTdFz66CC8dAL96NOE3tIXTD147Db38lN6GywptB-cAZDLHvPru30kCQemyt6kt0tifxUMqMokEpAZrqTMXvDpBxgowSRDSg6twHFgaRAYcLdFw">
+<div class="absolute bottom-0 right-2 w-6 h-6 bg-green-500 border-4 border-surface rounded-full shadow-lg"></div>
+</div>
+
+<h1 class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl mb-6 max-w-4xl text-on-surface">Olá, eu sou Meigarom Lopes</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl text-center mb-16">
+                Seja muito bem-vindo (a) ao meu Portfólio com projetos de dados para diferentes setores, desenvolvidos com ferramentas e tecnologias modernas.</p><div><br></div><p></p>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="px-8 py-4 bg-primary text-on-primary rounded-full font-bold text-body-md bloom-effect hover:scale-105 transition-all" href="#projects">
+                    Ver Projetos
+                </a>
+<button class="px-8 py-4 bg-transparent border border-white/10 text-on-surface rounded-full font-bold text-body-md hover:bg-white/5 transition-all">
+                    Currículo
+                </button>
+</div>
+</div>
+</section><section class="py-section-padding px-6 bg-surface transition-all duration-1000 opacity-100 translate-y-0" id="about-me">
+<div class="max-w-[1200px] mx-auto text-center">
+<h2 class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-surface mb-4">Sobre Mim</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-2xl mx-auto">Resumo dos resultados profissionais</p>
+<div class="max-w-4xl mx-auto">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">Sou Cientista de Dados atuando no setor de serviços de consultoria na área de Dados e Inteligência Artificial, sendo responsável pela liderança técnica e entrega de projetos para grandes empresas de diversos setores.</p><div class=""><br></div><div class="">Minhas tarefas envolvem entendimento do problemas de negócio do cliente, design e arquitetura da solução, definição de ferramentas e tecnologias, construção do roadmap e entrega do projeto final para o cliente.</div><div class=""><br></div><div class="">Cientista de Dados com mais de 11 anos de mercado, desenvolvi profundidade técnica e visão de negócio suficiente para entregar soluções de dores reais das áreas de negócio, gerando impacto financeiro de dezenas de milhões de reais.<div><br></div><div class="">Stack: Python | Spark | SQL | Estatística | R | IA Generativa | AIOps | AWS | GCP | Azure | Databricks | IA Agents | RAG | Banco de Dados | Machine Learning | Teste A/B | Inferência Causal | Git | Github | Visão Computacional<!-- notionvc: a4311e38-a156-48f7-8a5b-938d0e64b35f --></div></div><p class=""></p>
+</div>
+</div>
+</section>
+<section class="py-section-padding px-6 bg-surface transition-all duration-1000 opacity-100 translate-y-0" id="curriculum">
+<div class="max-w-[1200px] mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Currículo</h2>
+<div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Sidebar -->
+<aside class="lg:col-span-4 space-y-8">
+<div class="bg-surface-container-high p-8 rounded-lg border border-white/10">
+<img alt="Profile" class="w-full aspect-square rounded-lg object-cover mb-6 border-2 border-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmGEtWWFxXqabWAKkFdyiwSio2a0ZrOBhf65iCCi4FWzujb5VyWy01RQQl-0i6ct3axrK73VjyZlm1FIv1yCrbexfhxamfq6DBymj3t-QunkPVrJcyBWTETaHS2vmaJwlSJnVUyMFfm76l2aQ_0nXlZ4w8CRI-kDOOalHrT155ZTeB-MljCxxFirAqxvyfDZt2MrkXT0DG_mJTI3XEP-6ye4-BYmdrWtJsMgtJCbM_GXWOE70ab7axkVl-PFMT5HpyowugIh1jsNqhaA">
+<h3 class="font-bold text-headline-lg text-[20px] mb-4">Resumo Profissional</h3>
+<p class="text-on-surface-variant font-body-md mb-8">Senior Tech Lead em Ciência de Dados com mais de 11 anos de experiência em projetos para diferentes áreas de negócios e empresas de ramos variados.</p><div><br></div><div class="">Responsável pela liderança técnica de projetos nas áreas de Dados e Inteligência Artificial.</div><p></p>
+<h3 class="font-bold text-headline-lg text-[20px] mb-4">Informações de Contato</h3>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3 text-on-surface-variant font-body-md">
+<span class="material-symbols-outlined text-primary">location_on</span> 742 Evergreen Terrace, Springfield, MA
+            </li>
+<li class="flex items-center gap-3 text-on-surface-variant font-body-md">
+<span class="material-symbols-outlined text-primary">mail</span> contact@example.com
+            </li>
+<li class="flex items-center gap-3 text-on-surface-variant font-body-md">
+<span class="material-symbols-outlined text-primary">call</span> +1 (555) 123-4567
+            </li>
+<li class="flex items-center gap-3 text-on-surface-variant font-body-md">
+<span class="material-symbols-outlined text-primary">link</span> linkedin.com/in/example
+            </li>
+</ul>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:col-span-8 space-y-12">
+<!-- Experience -->
+<div>
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary text-[32px]">work</span>
+<h3 class="font-headline-lg text-headline-lg">Experiência Profissional</h3>
+</div>
+<div class="space-y-8 border-l-2 border-white/10 ml-4 pl-8">
+<div class="relative">
+<div class="absolute -left-[41px] top-1 w-4 h-4 bg-primary rounded-full border-4 border-surface"></div>
+<h4 class="font-bold text-[20px] text-on-surface"><span class="notion-enable-hover" data-token-index="0">Sr. Data Scientist Tech Lead | Dell Technologies</span></h4>
+<p class="text-primary font-label-sm mb-2">2026 - Present |&nbsp;<span class="notion-enable-hover" data-token-index="0" style="font-weight:600">Dell Technologies</span></p>
+<p class="text-on-surface font-body-md mb-4 italic">Liderança estratégica de iniciativas de IA Generativa e Visão Computacional aplicadas à eficiência operacResponsável pela liderança técnica, design, arquitetura e entrega de soluções de Dados e Inteligência Artificial para grandes empresas de diversos setores.</p>
+<ul class="list-disc list-inside text-on-surface-variant space-y-2 font-body-md mb-4">
+<li class="">Desenvolvi sistema de multi-agentes para identificação de causa raíz e sugestão de troubleshooting, a partir de incidentes de sistemas, reduzindo de 7 dias para 3h o tempo de resolução.</li>
+<li class="">Desenvolvi sistema de garantia de qualidade no envio de produtos de uma fábrica, usando visão computacional, reduzindo de 20% para 2% a taxa de erro na montagem e envio de pedidos internacionais.</li>
+</ul>
+<p class="text-on-surface-variant font-body-md"><span class="font-bold text-primary">Ferramentas:</span> Python | SQL | RAG | Amazon Bedrock | Langchain | Visão Computacional</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[41px] top-1 w-4 h-4 bg-primary rounded-full border-4 border-surface"></div>
+<h4 class="font-bold text-[20px] text-on-surface"><span class="notion-enable-hover" data-token-index="0">Sr. Data Scientist Tech Lead</span></h4>
+<p class="text-primary font-label-sm mb-2">Janeiro 2026 - Junho 2026 |&nbsp;<span class="notion-enable-hover" data-token-index="0" style="font-weight:600">HEINEKEN</span></p>
+<ul class="list-disc list-inside text-on-surface-variant space-y-2 font-body-md">
+<li class="list-none">Responsável pela liderança técnica e entrega de soluções de Dados e IA para áreas de negócio internas com retorno anual estimado em dezenas de milhões.</li>
+<li class="">Desenvolvi sistema de avaliação de currículos usando LLM multi-agentes, reduzindo o tempo de avaliação de 200 currículos de 7 dias para 2 horas.</li>
+<li class="">Desenvolvi sistema LLM multi-agente para identificar causa raíz de textos jurídicos e recomendar plano de ação, reduzindo em R$ 20 milhões a perda jurídica.</li>
+<li class="">Criei um painel para avaliação de regiões com maior potencial para micrologistica reversa, reduzindo o custo de decisão errada em R$ 2 milhões para a operação.</li>
+</ul>
+<p class="text-on-surface font-body-md mt-4 italic"><span class="font-bold text-primary" style="--tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; --tw-text-opacity: 1; color: rgb(136, 206, 255); font-style: normal;">Ferramentas:</span><span style="color: rgb(190, 200, 209); font-style: normal;">&nbsp;</span>Databricks | RAG | Generativa AI | Langchain | Python | Spark<!-- notionvc: c6b4c188-3caf-490b-b829-2fdf3b485d2a --></p>
+</div>
+<div class="relative">
+<div class="absolute -left-[41px] top-1 w-4 h-4 bg-primary rounded-full border-4 border-surface"></div>
+<h4 class="font-bold text-[20px] text-on-surface"><span data-token-index="0" class="notion-enable-hover">Sr. Data Scientist</span><!-- notionvc: 2b8d2a75-041f-4c84-8141-7a8e509fd929 --></h4>
+<p class="text-primary font-label-sm mb-2">Julho 2026 - Dezembro 2026 | Beyond Pricing</p>
+<p class="text-on-surface font-body-md mb-4 italic">Responsável pela construção de um produto de Machine Learning para o cálculo do potencial de faturamento dos clientes ao utilizar a ferramenta da empresa.<!-- notionvc: 40923c21-d61d-41eb-9acf-e89bc6301c22 --></p>
+<ul class="list-disc list-inside text-on-surface-variant space-y-2 font-body-md mb-4">
+<li class="">Desenvolvi algoritmo de Machine Learning para prever a situação locatária das propriedades dos clientes da base, permitindo o cálculo do potencial de receita de cada uma deles por região nos próximos 12 meses.<!-- notionvc: 61ff70cf-6bd9-41a7-9fdc-a309f559d3c1 --></li>
+
+
+</ul>
+<p class="text-on-surface-variant font-body-md"><span class="font-bold text-primary">Ferramentas:</span>&nbsp;Cursor | GCP | DataProc | Airflow | Spark<!-- notionvc: 812d838b-d8a3-4fe0-a8ad-441159744b4e --></p>
+</div></div>
+</div>
+<!-- Education -->
+<div>
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary text-[32px]">school</span>
+<h3 class="font-headline-lg text-headline-lg">Educação</h3>
+</div>
+<div class="space-y-8 border-l-2 border-white/10 ml-4 pl-8">
+<div class="relative">
+<div class="absolute -left-[41px] top-1 w-4 h-4 bg-primary rounded-full border-4 border-surface"></div>
+<h4 class="font-bold text-[20px] text-on-surface"><span data-token-index="0" class="notion-enable-hover">Bacharelado em Engenharia Elétrica</span><!-- notionvc: b58c0f3f-b316-4cee-89e6-eec42b39de86 --></h4>
+<p class="text-primary font-label-sm mb-1">2010 - 2015 | Universidade de São Paulo (USP)</p>
+<p class="text-on-surface-variant font-body-md">Durante a graduação, desenvolvi raciocínio analítico sólido e habilidade para tomada de decisão baseada em dados técnicos. Desenvolvi sistemas de visão computacional, banco de dados e treinamento de algoritmos de Machine Learning para projetos acadêmicos.<!-- notionvc: e90b7bda-d42e-477b-99c6-ef126eec9108 --></p><div><br></div><div class=""><span style="font-weight:600" data-token-index="0" class="notion-enable-hover">Disciplinas relevantes:</span> Estatística, Programação, Machine Learning, Otimização, Banco de Dados e Visão Computacional.&nbsp;<!-- -->
+<!-- notionvc: cff7ea22-5381-4a86-97b0-2012e8da493f --></div><p></p>
+</div>
+<div class="relative">
+<div class="absolute -left-[41px] top-1 w-4 h-4 bg-primary rounded-full border-4 border-surface"></div>
+<h4 class="font-bold text-[20px] text-on-surface">Bacharelado em Engenharia da Computação</h4>
+<p class="text-primary font-label-sm mb-1">2013 - 2014 | University of Missouri - Kansas City (UMKC)</p>
+<p class="text-on-surface-variant font-body-md">Especialização com foco em Programação Avançada, Estatística Bayesiana, Sistemas de Otimização Linear e Não-Linear e Algoritmos de Machine Learning para áreas de Cyber-Segurança, Logística e Supply em setores industriais.<!-- notionvc: 26fd7d8b-9215-430f-b246-7aa99c50c7d0 --></p><div><br></div><div class=""><span style="font-weight:600" data-token-index="0" class="notion-enable-hover">Disciplinas relevantes:</span> Estatística Avançada, Programação Orientada à Objeto, Machine Learning, Otimização Não-Linear, Banco de Dados NoSQL e Computação em Nuvem.<!-- notionvc: 10790fa9-9df7-4270-baf1-45ef62e0eb08 --></div><p></p>
+</div>
+</div>
+</div>
+<!-- Certifications -->
+<div>
+
+
+</div>
+</main>
+</div>
+</div>
+</section>
+<!-- Moved Section: Ferramentas & Tecnologia -->
+<section class="py-section-padding px-6 bg-surface transition-all duration-1000 opacity-100 translate-y-0" id="tools-tech">
+<div class="max-w-[1200px] mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Ferramentas &amp; Tecnologia</h2>
+<div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="p-6 bg-surface-container rounded-lg border border-white/5 hover:border-primary/30 transition-all group">
+<span class="material-symbols-outlined text-primary mb-4 text-[32px]">layers</span>
+<h4 class="font-bold text-on-surface mb-2">Digital Solutions</h4>
+<p class="text-on-surface-variant text-body-md mb-4">Desenvolvimento de arquiteturas robustas e escaláveis para produtos digitais modernos.</p>
+<a class="text-primary font-bold text-label-sm flex items-center gap-2 hover:gap-3 transition-all" href="#">Saiba Mais <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span></a>
+</div>
+<div class="p-6 bg-surface-container rounded-lg border border-white/5 hover:border-primary/30 transition-all group">
+<span class="material-symbols-outlined text-primary mb-4 text-[32px]">shield</span>
+<h4 class="font-bold text-on-surface mb-2">Secure Systems</h4>
+<p class="text-on-surface-variant text-body-md mb-4">Implementação de protocolos de segurança avançados e proteção de dados críticos.</p>
+<a class="text-primary font-bold text-label-sm flex items-center gap-2 hover:gap-3 transition-all" href="#">Saiba Mais <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span></a>
+</div>
+<div class="p-6 bg-surface-container rounded-lg border border-white/5 hover:border-primary/30 transition-all group">
+<span class="material-symbols-outlined text-primary mb-4 text-[32px]">trending_up</span>
+<h4 class="font-bold text-on-surface mb-2">Growth Strategy</h4>
+<p class="text-on-surface-variant text-body-md mb-4">Análise preditiva e estratégica para impulsionar o crescimento sustentável do negócio.</p>
+<a class="text-primary font-bold text-label-sm flex items-center gap-2 hover:gap-3 transition-all" href="#">Saiba Mais <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span></a>
+</div>
+<div class="p-6 bg-surface-container rounded-lg border border-white/5 hover:border-primary/30 transition-all group">
+<span class="material-symbols-outlined text-primary mb-4 text-[32px]">memory</span>
+<h4 class="font-bold text-on-surface mb-2">AI Integration</h4>
+<p class="text-on-surface-variant text-body-md mb-4">Integração de modelos de inteligência artificial para automação de decisões complexas.</p>
+<a class="text-primary font-bold text-label-sm flex items-center gap-2 hover:gap-3 transition-all" href="#">Saiba Mais <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span></a>
+</div>
+<div class="p-6 bg-surface-container rounded-lg border border-white/5 hover:border-primary/30 transition-all group">
+<span class="material-symbols-outlined text-primary mb-4 text-[32px]">cloud</span>
+<h4 class="font-bold text-on-surface mb-2">Cloud Services</h4>
+<p class="text-on-surface-variant text-body-md mb-4">Migração e gerenciamento de infraestrutura em nuvem com alta disponibilidade.</p>
+<a class="text-primary font-bold text-label-sm flex items-center gap-2 hover:gap-3 transition-all" href="#">Saiba Mais <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span></a>
+</div>
+<div class="p-6 bg-surface-container rounded-lg border border-white/5 hover:border-primary/30 transition-all group">
+<span class="material-symbols-outlined text-primary mb-4 text-[32px]">settings_suggest</span>
+<h4 class="font-bold text-on-surface mb-2">Process Automation</h4>
+<p class="text-on-surface-variant text-body-md mb-4">Otimização de fluxos de trabalho através de automação inteligente de processos.</p>
+<a class="text-primary font-bold text-label-sm flex items-center gap-2 hover:gap-3 transition-all" href="#">Saiba Mais <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span></a>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Grid -->
+<section class="py-section-padding px-6 bg-surface transition-all duration-1000 opacity-100 translate-y-0" id="skills">
+<div class="max-w-[1200px] mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-center mb-16">Stack Tecnológica</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+<!-- Skill 1 -->
+<div class="p-8 bg-surface-container-low border border-white/5 rounded-lg flex flex-col items-center hover:bg-surface-container transition-all hover:-translate-y-2 group">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-[32px] text-primary">database</span>
+</div>
+<span class="font-bold text-on-surface">SQL</span>
+</div>
+<!-- Skill 2 -->
+<div class="p-8 bg-surface-container-low border border-white/5 rounded-lg flex flex-col items-center hover:bg-surface-container transition-all hover:-translate-y-2 group">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-[32px] text-primary">terminal</span>
+</div>
+<span class="font-bold text-on-surface">Python</span>
+</div>
+<!-- Skill 3 -->
+<div class="p-8 bg-surface-container-low border border-white/5 rounded-lg flex flex-col items-center hover:bg-surface-container transition-all hover:-translate-y-2 group">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-[32px] text-primary">monitoring</span>
+</div>
+<span class="font-bold text-on-surface">Power BI</span>
+</div>
+<!-- Skill 4 -->
+<div class="p-8 bg-surface-container-low border border-white/5 rounded-lg flex flex-col items-center hover:bg-surface-container transition-all hover:-translate-y-2 group">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-[32px] text-primary">bar_chart</span>
+</div>
+<span class="font-bold text-on-surface">Tableau</span>
+</div>
+<!-- Skill 5 -->
+<div class="p-8 bg-surface-container-low border border-white/5 rounded-lg flex flex-col items-center hover:bg-surface-container transition-all hover:-translate-y-2 group">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-[32px] text-primary">psychology</span>
+</div>
+<span class="font-bold text-on-surface">M. Learning</span>
+</div>
+<!-- Skill 6 -->
+<div class="p-8 bg-surface-container-low border border-white/5 rounded-lg flex flex-col items-center hover:bg-surface-container transition-all hover:-translate-y-2 group">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-[32px] text-primary">table_chart</span>
+</div>
+<span class="font-bold text-on-surface">Excel</span>
+</div>
+</div>
+</div>
+</section><section class="py-section-padding px-6 bg-surface-container-lowest transition-all duration-1000 opacity-100 translate-y-0" id="projects"><div class="max-w-[1200px] mx-auto">
+<div class="text-center mb-12">
+<h2 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-surface mb-6">Portfolio</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-4xl mx-auto mb-10">
+      Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam
+    </p>
+<div class="flex flex-wrap justify-center gap-3 mb-16">
+<button class="px-6 py-2 bg-primary text-on-primary rounded-full font-bold text-label-sm">All</button>
+<button class="px-6 py-2 bg-surface-container-high text-on-surface-variant hover:text-primary rounded-full font-bold text-label-sm transition-colors">Strategy</button>
+<button class="px-6 py-2 bg-surface-container-high text-on-surface-variant hover:text-primary rounded-full font-bold text-label-sm transition-colors">Finance</button>
+<button class="px-6 py-2 bg-surface-container-high text-on-surface-variant hover:text-primary rounded-full font-bold text-label-sm transition-colors">Operations</button>
+<button class="px-6 py-2 bg-surface-container-high text-on-surface-variant hover:text-primary rounded-full font-bold text-label-sm transition-colors">Technology</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+<!-- Card 1 -->
+<div class="group bg-surface-container rounded-lg overflow-hidden border border-white/5 hover:border-primary/30 transition-all">
+<div class="aspect-[4/3] overflow-hidden">
+<img alt="Business Growth Strategy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWCcQHDue_xOv54A2dh7_BgYV2AJ9gllGA2N0cY7bT-JSgsM9v8Pokc8i9NrLDQPoijlVACN5Vo3r5vLIr-HpqbcqdoKG5yC48pi2k1rJhSMyXJ_17mzw0i2T3SrcMqSkFEdAsi-5uYwH21fpZGMEctDFUvXXdoldo_lw0v5ygJAbKonSjbVm5_-iO3bXuivw8tyDLezimR1c9cnsRzR_nDD9xMjs894V5Di2OHmQL5_0knzB5fG6uL8nBV76_UBV0hwjQfcdIGJ8">
+</div>
+<div class="p-8">
+<h3 class="font-bold text-[20px] text-on-surface mb-1">Business Growth Strategy</h3>
+<p class="text-on-surface-variant text-body-md mb-4">Strategic Planning</p>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-highest text-primary text-[12px] rounded-full">Strategy</span>
+<span class="px-3 py-1 bg-surface-container-highest text-primary text-[12px] rounded-full">Consulting</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-surface-container rounded-lg overflow-hidden border border-white/5 hover:border-primary/30 transition-all">
+<div class="aspect-[4/3] overflow-hidden">
+<img alt="Financial Restructuring" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHuObWA_hs1ggWMqtPXLGt_yehe-3mWMQY8rCxSmB4eyFuvdD5NZ28V1dlfEKGIPOXCY0xDpgRKCjNGU23zbKivCrWJVgTbh3LBZ4f6cesAeWU-pOEbKu6Qhe7Z-wD5kDlVuA0PnGfSvrfyAkDHUY3Uwl3QC4JRAuWwe6Jww82wm9Xqw4KjO14SOvJAgn7mTZbuLzT2owDZz5L_yJ-LV-a-JbLIOuCfQ8gI-JmLqJNXzCXvj7xTT4qeQCKGeZz7x6lz_6iP3NXB1k">
+</div>
+<div class="p-8">
+<h3 class="font-bold text-[20px] text-on-surface mb-1">Financial Restructuring</h3>
+<p class="text-on-surface-variant text-body-md mb-4">Financial Advisory</p>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-highest text-primary text-[12px] rounded-full">Finance</span>
+<span class="px-3 py-1 bg-surface-container-highest text-primary text-[12px] rounded-full">Investment</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-surface-container rounded-lg overflow-hidden border border-white/5 hover:border-primary/30 transition-all">
+<div class="aspect-[4/3] overflow-hidden">
+<img alt="Supply Chain Optimization" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV3x4xe5Ylhz7csdLwM_Bo3BTEJYUV-Gi_JYkFR6BNUMuqRuZM7t1ywo8jd1QRrrWu2LwrHMnFIImZdsiOj6_MhV_rSyHWFPDDGkZBXrAot8v7rLJYN_26TY47bxUN-adlHwwhXln-7UuCS6NZyHV_kn5k3jMBahN1OXyOnoBDVehjfaJSc5kPYa3iGHqSSQxI9cF5MxlABVB5dm_Qho_CVGuxtegDQzAkw2wmu2UGhgp-xhlbcnunTOPVnAUKFspDnbzkXnBGpew">
+</div>
+<div class="p-8">
+<h3 class="font-bold text-[20px] text-on-surface mb-1">Supply Chain Optimization</h3>
+<p class="text-on-surface-variant text-body-md mb-4">Operations Management</p>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-highest text-primary text-[12px] rounded-full">Operations</span>
+<span class="px-3 py-1 bg-surface-container-highest text-primary text-[12px] rounded-full">Logistics</span>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group bg-surface-container rounded-lg overflow-hidden border border-white/5 hover:border-primary/30 transition-all">
+<div class="aspect-[4/3] overflow-hidden">
+<img alt="Digital Transformation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzDaRt9GjkiSfd-XaJ89E59VRgw62Hl95zEvWnTyagszSTsWEm0AC0TNcC9LHW18bjW9myEEsTzOmBWOwxOZL9kI31R9xuxIFMbkAByVGg7WbmGeQVb30NFd2FBWhISDfuI2pWP_5WYEni_2qhA5hmKG4nbMtRlawyaolIJER5R6ERL3D7vYrTk0Qj_nz17ghAC5nOLdZ-RxuhFuftzrim3odUSj45WTNo5u7dNsIGWtIS8oy6Qqwi8PVR0sCqVU8cKMLNj2ukQGI">
+</div>
+<div class="p-8">
+<h3 class="font-bold text-[20px] text-on-surface mb-1">Digital Transformation</h3>
+<p class="text-on-surface-variant text-body-md mb-4">Technology Consulting</p>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-highest text-primary text-[12px] rounded-full">Technology</span>
+<span class="px-3 py-1 bg-surface-container-highest text-primary text-[12px] rounded-full">Innovation</span>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group bg-surface-container rounded-lg overflow-hidden border border-white/5 hover:border-primary/30 transition-all">
+<div class="aspect-[4/3] overflow-hidden">
+<img alt="Market Expansion" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5Wu-UScCkFrV37H0BsPIfRGDQ7mly8gGwwG9wrKbOh3XYfZhbItsZl9lUkM0g5Bc78EgD01T3CAmnTZ-Jq-LHJkudSmlDFCZODgezoQKnhLgPag_fYRiet8Gk7vWI4i2iks8ULhDHG-1mmnAwxkVYHsKsg8FUZ4otQAm7II64ShqAXesSRrpproIvXuk26Dz09Bnfv9QbdmH910G7lkKXENQYO_eV8HjaTu4M0lQAcw1RpDopLqxDKu1JfoomWki7PKud9LgByaA">
+</div>
+<div class="p-8">
+<h3 class="font-bold text-[20px] text-on-surface mb-1">Market Expansion</h3>
+<p class="text-on-surface-variant text-body-md mb-4">Strategic Planning</p>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-highest text-primary text-[12px] rounded-full">Strategy</span>
+<span class="px-3 py-1 bg-surface-container-highest text-primary text-[12px] rounded-full">Growth</span>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group bg-surface-container rounded-lg overflow-hidden border border-white/5 hover:border-primary/30 transition-all">
+<div class="aspect-[4/3] overflow-hidden">
+<img alt="Investment Strategy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBulmnk-97H53PQHmy4pjp9Z3WtxHHN1qU6VywaIqJ89vMKFetjP9nB7GHOby5dGjKXYRGXGzahDv0T0D1R70k34n8cgYZuT1Dpgm-HWsX0ACpVydaBZ8GNNwxMh4dnRg6XFNB9wflTVi9LK9tvCePLU_rtWQhp18rvqFNnZWU1zSLiZ_fsgv2MT3dBH_P37UbXDwbQorvRGlk65fxWSh547dGDAhJWcLa72FAUiyWh0kbufc_AWfjKV5zsTqeKFtU3XclWpYMMztI">
+</div>
+<div class="p-8">
+<h3 class="font-bold text-[20px] text-on-surface mb-1">Investment Strategy</h3>
+<p class="text-on-surface-variant text-body-md mb-4">Financial Advisory</p>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-highest text-primary text-[12px] rounded-full">Finance</span>
+<span class="px-3 py-1 bg-surface-container-highest text-primary text-[12px] rounded-full">Investment</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-center">
+<button class="px-10 py-4 bg-primary text-on-primary rounded-full font-bold text-body-md bloom-effect hover:scale-105 transition-all">
+      View All Case Studies
+    </button>
+</div>
+</div></section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-white/5 py-section-padding px-6">
+<div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="font-headline-lg text-headline-lg font-bold text-primary">Portfolio</div>
+<p class="text-on-surface-variant font-label-sm">© 2024 Data Analytics Portfolio. Built for insights.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8 text-label-sm font-label-sm text-on-surface-variant">
+<a class="hover:text-primary transition-all" href="#">LinkedIn</a>
+<a class="hover:text-primary transition-all" href="#">GitHub</a>
+<a class="hover:text-primary transition-all" href="#">Twitter</a>
+<a class="hover:text-primary transition-all" href="#">Email</a>
+</div>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary/20 transition-colors group">
+<span class="material-symbols-outlined text-on-surface group-hover:text-primary">arrow_upward</span>
+</button>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth Scroll Implementation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+
+        // Active Link Tracker
+        window.addEventListener('scroll', () => {
+            let current = "";
+            const sections = document.querySelectorAll("section");
+            const navLinks = document.querySelectorAll("nav a");
+
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove("text-primary", "font-bold", "border-b-2", "border-primary", "pb-1");
+                link.classList.add("text-on-surface-variant");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("text-primary", "font-bold", "border-b-2", "border-primary", "pb-1");
+                    link.classList.remove("text-on-surface-variant");
+                }
+            });
+        });
+    </script>
+
+</body></html>
