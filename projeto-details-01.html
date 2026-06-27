@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Análise de Churn E-commerce | Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffddb5",
+                        "on-primary-fixed-variant": "#004c6e",
+                        "tertiary-fixed-dim": "#ffb955",
+                        "outline": "#89929a",
+                        "inverse-primary": "#006590",
+                        "outline-variant": "#3f484f",
+                        "on-primary-fixed": "#001e2f",
+                        "surface": "#0d141b",
+                        "surface-container": "#192028",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-primary": "#00344d",
+                        "on-primary-container": "#003f5c",
+                        "on-background": "#dce3ed",
+                        "surface-container-lowest": "#080f16",
+                        "secondary-fixed-dim": "#bbc7d9",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#ffb955",
+                        "primary-fixed-dim": "#88ceff",
+                        "surface-variant": "#2f353d",
+                        "on-secondary-container": "#adb9cb",
+                        "surface-tint": "#88ceff",
+                        "surface-container-low": "#151c24",
+                        "on-tertiary-container": "#543400",
+                        "inverse-surface": "#dce3ed",
+                        "secondary": "#bbc7d9",
+                        "primary-fixed": "#c8e6ff",
+                        "surface-container-highest": "#2f353d",
+                        "on-error": "#690005",
+                        "on-tertiary": "#452b00",
+                        "on-surface-variant": "#bec8d1",
+                        "on-surface": "#dce3ed",
+                        "on-secondary": "#26313f",
+                        "tertiary-container": "#dd9728",
+                        "secondary-fixed": "#d7e3f6",
+                        "surface-dim": "#0d141b",
+                        "primary": "#88ceff",
+                        "primary-container": "#47aeea",
+                        "surface-container-high": "#242b32",
+                        "surface-bright": "#333a42",
+                        "secondary-container": "#3e4a59",
+                        "on-tertiary-fixed": "#2a1800",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed": "#111c2a",
+                        "inverse-on-surface": "#2a3139",
+                        "background": "#0d141b",
+                        "on-secondary-fixed-variant": "#3c4856"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "80px",
+                        "gutter": "24px",
+                        "margin-mobile": "24px",
+                        "section-padding": "120px",
+                        "container-max-width": "1200px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-xl-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-xl-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0d141b;
+            color: #dce3ed;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bloom-button {
+            box-shadow: 0 0 20px rgba(136, 206, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .bloom-button:hover {
+            box-shadow: 0 0 35px rgba(136, 206, 255, 0.6);
+            transform: translateY(-2px);
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .accordion-active .accordion-content {
+            max-height: 500px;
+        }
+        .accordion-active .chevron-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 z-50">
+<div class="flex justify-between items-center max-w-[1200px] mx-auto px-margin-desktop h-20">
+<div class="font-headline-lg text-headline-lg font-extrabold text-on-surface dark:text-on-surface cursor-pointer transition-transform active:scale-95">Portfolio</div>
+<div class="hidden md:flex items-center space-gap-8 gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Home</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="#">Projects</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Skills</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Contact</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-sm text-label-sm bloom-button">Resume</button>
+</div>
+</nav>
+<main class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-section-padding">
+<!-- Hero Section -->
+<header class="mb-16">
+<div class="flex flex-wrap items-center gap-3 mb-6">
+<span class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full font-label-sm text-label-sm uppercase">Data Science</span>
+<span class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">calendar_today</span> Janeiro 2024
+                </span>
+<span class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">business</span> Global E-shop Corp
+                </span>
+</div>
+<h1 class="font-headline-xl text-headline-xl mb-6 leading-tight">Análise de Churn E-commerce</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+                Desenvolvimento de um pipeline completo de ciência de dados para prever e mitigar a evasão de clientes em uma plataforma de varejo online, utilizando modelos de Machine Learning e visualizações interativas.
+            </p>
+<div class="mt-8 flex items-center gap-4">
+<a class="text-primary hover:underline flex items-center gap-2 font-body-md text-body-md" href="https://example.com">
+<span class="material-symbols-outlined" style="font-size: 20px;">link</span>
+                    dash-analytics-churn.example.io
+                </a>
+</div>
+</header>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left Column: Media & Tech -->
+<div class="lg:col-span-7 space-y-12">
+<!-- Image Gallery Component -->
+<div class="relative group">
+<div class="aspect-video rounded-lg overflow-hidden border border-white/10 bg-surface-container shadow-2xl relative">
+<img class="w-full h-full object-cover" data-alt="A sophisticated data visualization dashboard showing multiple charts including bar graphs, line charts, and heatmaps in a dark mode UI. The interface features vibrant blue and teal neon accents against a deep navy background, illustrating complex customer churn metrics and predictive analytics trends. High-end SaaS aesthetic with clean typography and glassmorphism elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjc72YUR7Ias6TcFoYnl2VFczHb83mDSuJAnzAMdZPDzas5t0-rXdh95h63j801Bvye_3rdxu9ySgNzEIuLAfyOgMGWrJ2raTSeVd74lpPvinnJV_NaL1NjBnQ_zx8iHA2RgwOpIDROMwL3JK09raSk8ytxSx_4RW213bd7Hm5a_KmD9h3cLV6OXH6ZDg1U-alU4r7MHh5lUGz_Y5JPTmfAyOwBzKLRtfHu1tMQMQRPH4eSURuWuurcWLafcBoaRZ2l1MQrPTq7BU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent flex items-end p-8">
+<span class="bg-primary/20 backdrop-blur-md text-primary px-4 py-2 rounded-lg font-label-sm text-label-sm">Dashboard de Visão Geral</span>
+</div>
+</div>
+<!-- Navigation Arrows -->
+<button class="absolute left-4 top-1/2 -translate-y-1/2 bg-surface/80 p-3 rounded-full hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 bg-surface/80 p-3 rounded-full hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="aspect-video rounded-lg overflow-hidden border border-white/5 cursor-pointer hover:border-primary/50 transition-colors">
+<img class="w-full h-full object-cover" data-alt="Detailed close-up of a predictive analytics heat map showing customer behavior segments. The color palette consists of deep blues and bright neon cyan highlights. Professional data science aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqw4Wq4VtfB4MRgR_G4pL4eDxydtKXotbYokCmz04xvi7CDgZbpnzf8k3wChxXmYXrsUoDpgYHQiO956SnAk9zLw1-ckghzDylDeNNemX2c2ABh_abf_xkdWqlYPBa1_z6tU4CJnUYYGLlfUS48b6WrXFmhXZ5fO4EaebNzYyJ8Xv_PRKMQrthfLr3KWabHooV-70ESnjMix5ojc9dWrnNXqfP2ro7TufCwhThTGlIa67QWaOk90SYLcobEyhtg41xklOQCuX1Qbs"/>
+</div>
+<div class="aspect-video rounded-lg overflow-hidden border border-white/5 cursor-pointer hover:border-primary/50 transition-colors">
+<img class="w-full h-full object-cover" data-alt="Screenshot of a Python code editor with clean Pandas and Scikit-learn scripts. The background is a dark themed IDE, reflecting a professional software engineering environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh2P-L-VAQraBenuSJO_utZchuG_AaCOcJgNeYUBiIYFzLGDLSIEwbRuXOwOyzGxDoTqeOy6SYKlp30uLVboXiqwNVSjOz8UxecEvPiMJyuIpvA5nYTbrgsaR_A4l3oykUusW_Jl3i1QP79AheUSFCC6AeBbyy1AK_LIEcsK71h0tL2abXaxqpO-v_YLxqwFApX6s-a7onbikyGtqcc4FT2KJCusRXs48BW2-W7bU6dDIYK8XxOq3BVf3cn9kgowKeT8lJccOiIdw"/>
+</div>
+<div class="aspect-video rounded-lg overflow-hidden border border-white/5 cursor-pointer hover:border-primary/50 transition-colors">
+<img class="w-full h-full object-cover" data-alt="A clean SQL database schema diagram with interconnected tables, presented in a minimalist dark-themed vector style. Soft blue glowing lines connect the data points." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFLFhwEo5yxOz115lYvvti1Y13onjWbo1EEpe88VqOdfJtbpwOV8b1tu_-C4AR2pJmPztV0nI2lcAvldOwN5yN0T7IP63SiBd_sjfHLkdobBolNgGSnu0GULELxsUvja8mOQ8gKxtOA086uNjEYbBIf-_beZqi9YBau7cxyarjNRLkQXjmmpFDVkGnoSKz6sEABfeW9YYidtr4zV_8lG4_827x8nJP8ARs79Est8Qi_B7BwHDmR41aZtJy3zHQ2RaF69yCKY7pOBo"/>
+</div>
+</div>
+<!-- Technologies Used -->
+<section>
+<h3 class="font-headline-lg text-headline-lg mb-6">Stack Tecnológica</h3>
+<div class="flex flex-wrap gap-3">
+<div class="bg-surface-container-high px-5 py-2.5 rounded-full flex items-center gap-3 border border-white/5">
+<span class="w-2 h-2 rounded-full bg-[#3776AB]"></span>
+<span class="font-body-md text-body-md">Python</span>
+</div>
+<div class="bg-surface-container-high px-5 py-2.5 rounded-full flex items-center gap-3 border border-white/5">
+<span class="w-2 h-2 rounded-full bg-[#150458]"></span>
+<span class="font-body-md text-body-md">Pandas</span>
+</div>
+<div class="bg-surface-container-high px-5 py-2.5 rounded-full flex items-center gap-3 border border-white/5">
+<span class="w-2 h-2 rounded-full bg-[#F7931E]"></span>
+<span class="font-body-md text-body-md">Scikit-Learn</span>
+</div>
+<div class="bg-surface-container-high px-5 py-2.5 rounded-full flex items-center gap-3 border border-white/5">
+<span class="w-2 h-2 rounded-full bg-[#4479A1]"></span>
+<span class="font-body-md text-body-md">PostgreSQL</span>
+</div>
+<div class="bg-surface-container-high px-5 py-2.5 rounded-full flex items-center gap-3 border border-white/5">
+<span class="w-2 h-2 rounded-full bg-[#FF4B4B]"></span>
+<span class="font-body-md text-body-md">Streamlit</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Case Study Details -->
+<div class="lg:col-span-5 space-y-6">
+<!-- Accordion Sections -->
+<div class="space-y-4">
+<!-- Project Overview -->
+<div class="bg-surface-container-low rounded-lg border border-white/5 accordion-item accordion-active">
+<button class="w-full flex justify-between items-center p-6 text-left" onclick="toggleAccordion(this)">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<span class="font-headline-lg text-[20px] font-bold">Project Overview</span>
+</div>
+<span class="material-symbols-outlined chevron-icon transition-transform duration-300">expand_more</span>
+</button>
+<div class="accordion-content">
+<div class="px-6 pb-6 pt-2 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                                Este projeto visa identificar padrões comportamentais que precedem o cancelamento de assinaturas em um e-commerce de grande porte. Através do processamento de mais de 1 milhão de registros de transações, construímos um modelo preditivo para alertar a equipe de marketing sobre clientes em risco.
+                            </div>
+</div>
+</div>
+<!-- The Challenge -->
+<div class="bg-surface-container-low rounded-lg border border-white/5 accordion-item">
+<button class="w-full flex justify-between items-center p-6 text-left" onclick="toggleAccordion(this)">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">priority_high</span>
+<span class="font-headline-lg text-[20px] font-bold">The Challenge</span>
+</div>
+<span class="material-symbols-outlined chevron-icon transition-transform duration-300">expand_more</span>
+</button>
+<div class="accordion-content">
+<div class="px-6 pb-6 pt-2 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                                O principal desafio foi a alta desproporção entre classes (imbalanced data) e a necessidade de interpretar quais variáveis (features) eram mais decisivas para a evasão, permitindo intervenções estratégicas baseadas em dados reais, e não apenas suposições.
+                            </div>
+</div>
+</div>
+<!-- The Solution -->
+<div class="bg-surface-container-low rounded-lg border border-white/5 accordion-item">
+<button class="w-full flex justify-between items-center p-6 text-left" onclick="toggleAccordion(this)">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">architecture</span>
+<span class="font-headline-lg text-[20px] font-bold">The Solution</span>
+</div>
+<span class="material-symbols-outlined chevron-icon transition-transform duration-300">expand_more</span>
+</button>
+<div class="accordion-content">
+<div class="px-6 pb-6 pt-2 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                                Implementamos um modelo de Random Forest otimizado com técnicas de SMOTE para balanceamento. O pipeline incluiu engenharia de atributos focada em recência, frequência e valor monetário (RFM), resultando em uma AUC-ROC de 0.89.
+                            </div>
+</div>
+</div>
+</div>
+<!-- Key Results Bullet Points -->
+<div class="bg-surface-container rounded-lg p-8 border border-white/10 mt-8">
+<h4 class="font-headline-lg text-[24px] mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                        Impacto &amp; Resultados
+                    </h4>
+<ul class="space-y-4">
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" style="font-size: 20px;">check_circle</span>
+<span class="font-body-md text-body-md">Redução de 15% na taxa de churn mensal após implementação.</span>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" style="font-size: 20px;">check_circle</span>
+<span class="font-body-md text-body-md">Identificação de 5 perfis de clientes de alto risco priorizados.</span>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" style="font-size: 20px;">check_circle</span>
+<span class="font-body-md text-body-md">Aumento de 22% na eficácia das campanhas de retenção.</span>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" style="font-size: 20px;">check_circle</span>
+<span class="font-body-md text-body-md">Dashboard automatizado com atualização em tempo real via SQL.</span>
+</li>
+</ul>
+</div>
+<!-- CTAs -->
+<div class="flex flex-col sm:flex-row gap-4 mt-12">
+<button class="flex-1 bg-primary text-on-primary py-4 rounded-full font-label-sm text-label-sm bloom-button flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">dashboard</span>
+                        View Live Dashboard
+                    </button>
+<button class="flex-1 bg-surface-container-high text-on-surface py-4 rounded-full font-label-sm text-label-sm border border-white/10 hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">code</span>
+                        Source Code
+                    </button>
+</div>
+<!-- Next Project link -->
+<div class="pt-8 border-t border-white/5 flex justify-end">
+<a class="group flex items-center gap-3 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="font-label-sm text-label-sm">Next Project</span>
+<div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-primary transition-all">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest w-full py-section-padding border-t border-white/5">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-[1200px] mx-auto px-margin-desktop">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="font-headline-lg text-headline-lg font-bold text-primary">Portfolio</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 Data Analytics Portfolio</p>
+</div>
+<div class="flex gap-8 mt-8 md:mt-0">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all opacity-80 hover:opacity-100" href="#">LinkedIn</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all opacity-80 hover:opacity-100" href="#">GitHub</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all opacity-80 hover:opacity-100" href="#">Twitter</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all opacity-80 hover:opacity-100" href="#">Email</a>
+</div>
+</div>
+</footer>
+<script>
+        function toggleAccordion(button) {
+            const item = button.parentElement;
+            const isActive = item.classList.contains('accordion-active');
+            
+            // Close all
+            document.querySelectorAll('.accordion-item').forEach(el => {
+                el.classList.remove('accordion-active');
+            });
+            
+            // Open clicked if it wasn't open
+            if (!isActive) {
+                item.classList.add('accordion-active');
+            }
+        }
+
+        // Simple Fade-in micro-interaction
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.bg-surface-container-low, .bg-surface-container, header');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = `all 0.6s ease-out ${index * 0.1}s`;
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        });
+    </script>
+</body></html>
